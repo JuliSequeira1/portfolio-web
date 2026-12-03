@@ -339,16 +339,22 @@
     .proj-featured .proj-name { font-size: clamp(26px, 4vw, 48px); }
 
     /* ─── SELECCIÓN ───────────────────────────────────────────────
-       Escritorio: Dinopops a la izquierda, Silent Hill y La Noche
-       apilados a la derecha y, debajo, CDBI y Flama iguales entre sí.
-       Veintiuna columnas: arriba 14/7 y abajo 7/7/7, con el mismo gap.
-       Silent Hill y La Noche fijan el alto de sus filas con su
-       proporción y Dinopops se estira a las dos, así que no puede
-       quedar franja vacía debajo de ninguna.
+       Siete proyectos en dos bloques que no se repiten (03/12/2026).
+       Escritorio, 24 columnas:
+         arriba    Dinopops grande a la izquierda (16), Silent Hill y
+                   La Noche apilados a la derecha (8);
+         abajo     CDBI apaisado (16) con Flama Squad y Los Tigres debajo
+                   (8 + 8), y el afiche de Pagar el pato vertical a la
+                   derecha, alto de las dos filas.
+       La columna derecha queda alineada de punta a punta y el bloque de
+       abajo invierte el peso del de arriba: grande arriba a la izquierda,
+       vertical abajo a la derecha.
 
        Proporciones medidas contra cada imagen: La Noche conserva a las
        dos actrices entre 1,30 y 1,70; Silent Hill, el logo desde 1,55;
-       Dinopops aguanta de 1,35 a 1,80 y acá queda cerca de 1,58. Flama
+       Dinopops aguanta de 1,35 a 1,80 y acá queda cerca de 1,58. CDBI en
+       2:1 pierde cielo y asfalto, no el cartel del 520. El afiche queda
+       cerca de 0,6: recorta un poco los costados, nunca el título. Flama
        y Los Tigres no admiten recorte lateral: el recorte se lleva la
        parte de abajo, nunca las cabezas.
        ─────────────────────────────────────────────────────────── */
@@ -360,29 +366,55 @@
     /* La imagen no aporta alto propio: lo dan la proporción o la grilla. */
     .work-grid > .proj-card > img { position: absolute; inset: 0; }
     .work-grid .encuadre-arriba > img { object-position: 50% 0%; }
+    /* El afiche, en el celular, va vertical y no en 16:10. */
+    .work-grid .p-pato { aspect-ratio: 4 / 5; }
+    .work-grid .p-pato > img { object-position: 50% 30%; }
 
-    /* Tablet: Dinopops a lo ancho; debajo Silent Hill | La Noche y
-       CDBI | Flama, todas en 16:10. */
+    /* Tablet: Dinopops a lo ancho; debajo Silent Hill | La Noche; después
+       el afiche a la izquierda, alto de dos filas, con CDBI y Flama
+       apilados a su lado; Los Tigres cierra a lo ancho en 2:1. */
     @media (min-width: 601px) {
       .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .work-grid .p-lead { grid-column: 1 / -1; }
-      /* Con dos columnas Los Tigres queda solo: toma el ancho en 2:1. */
-      .work-grid .p-tigres { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
+      .work-grid .p-pato  { grid-column: 1; grid-row: 3 / span 2; aspect-ratio: auto; }
+      .work-grid .p-pato > img { object-position: 50% 45%; }
+      .work-grid .p-cdbi  { grid-column: 2; grid-row: 3; }
+      .work-grid .p-flama { grid-column: 2; grid-row: 4; }
+      .work-grid .p-tigres { grid-column: 1 / -1; grid-row: 5; aspect-ratio: 2 / 1; }
     }
 
     @media (min-width: 1101px) {
-      .work-grid { grid-template-columns: repeat(21, minmax(0, 1fr)); }
+      .work-grid { grid-template-columns: repeat(24, minmax(0, 1fr)); }
       .work-grid .p-lead {
-        grid-column: 1 / span 14; grid-row: 1 / span 2;
+        grid-column: 1 / span 16; grid-row: 1 / span 2;
         aspect-ratio: auto;
       }
       .work-grid .p-lead > img { object-position: 45% 50%; }
-      .work-grid .p-sh    { grid-column: 15 / span 7; grid-row: 1; }
-      .work-grid .p-noche { grid-column: 15 / span 7; grid-row: 2; }
-      /* Los tres en curso van a la par y en 16:10, como Silent Hill y
-         La Noche: la tercera columna cae justo debajo de ese par. */
-      .work-grid .p-dev   { grid-row: 3; grid-column: span 7; aspect-ratio: 16 / 10; }
-      .work-grid .p-tigres { grid-column: span 7; aspect-ratio: 16 / 10; }
+      .work-grid .p-sh    { grid-column: 17 / span 8; grid-row: 1; }
+      .work-grid .p-noche { grid-column: 17 / span 8; grid-row: 2; }
+      .work-grid .p-cdbi  { grid-column: 1 / span 16; grid-row: 3; aspect-ratio: 2 / 1; }
+      .work-grid .p-cdbi > img { object-position: 50% 40%; }
+      .work-grid .p-flama { grid-column: 1 / span 8; grid-row: 4; }
+      .work-grid .p-tigres { grid-column: 9 / span 8; grid-row: 4; aspect-ratio: 16 / 10; }
+      .work-grid .p-pato  { grid-column: 17 / span 8; grid-row: 3 / span 2; aspect-ratio: auto; }
+      .work-grid .p-pato > img { object-position: 50% 50%; }
+    }
+
+    /* El afiche ya lleva el título: la ficha de texto se reduce a la
+       categoría, arriba, como el rótulo «Play» de las otras tarjetas. */
+    .p-pato .proj-meta {
+      top: 0; bottom: auto; padding: 18px;
+      background: none;
+    }
+    .p-pato .proj-cat {
+      display: inline-block; margin: 0;
+      font-family: 'Satoshi', sans-serif; font-weight: 700;
+      color: var(--cream); background: rgba(10,10,10,.62);
+      padding: 5px 10px;
+    }
+    .p-pato .proj-name, .p-pato .proj-client {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap;
     }
 
     /* CDBI, Flama Squad y Los Tigres no están terminados y la tarjeta lo dice. */
@@ -1067,8 +1099,23 @@
       </div>
     </a>
 
-    <!-- 4 · Crónicas del Barro Infinito — en curso -->
-    <a class="proj-card p-dev reveal" href="cdbi.html"
+    <!-- 4 · Pagar el pato: el afiche R07 (Seedream 5.5, 03/12/2026). -->
+    <a class="proj-card p-pato reveal" href="pagar-el-pato.html"
+       aria-label="Ver la ficha del cortometraje Pagar el pato">
+      <img src="assets/pagar-el-pato/afiche-800.webp"
+           srcset="assets/pagar-el-pato/afiche-800.webp 800w, assets/pagar-el-pato/afiche.webp 1200w"
+           sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw"
+           alt="Afiche de Pagar el pato: Pino salta sobre el escritorio con el revólver mientras la Coneja y el Buchón se cubren"
+           width="800" height="1205" loading="lazy" decoding="async">
+      <div class="proj-meta">
+        <p class="proj-cat">Cortometraje &#183; 2026</p>
+        <h3 class="proj-name">Pagar el pato</h3>
+        <p class="proj-client">Guion, dirección y montaje</p>
+      </div>
+    </a>
+
+    <!-- 5 · Crónicas del Barro Infinito — en curso -->
+    <a class="proj-card p-dev p-cdbi reveal" href="cdbi.html"
        aria-label="Ver el caso de Crónicas del Barro Infinito">
       <img src="assets/cdbi/hero-poster.webp"
            alt="Pili con Ranx, el Cóndor, Pepe y Joel corren por una calle de Lanús delante de un colectivo y un patrullero, con una ola de barro detrás"
@@ -1081,8 +1128,8 @@
       </div>
     </a>
 
-    <!-- 5 · Flama Squad — en curso -->
-    <a class="proj-card p-dev encuadre-arriba reveal d1" href="flama-squad.html"
+    <!-- 6 · Flama Squad — en curso -->
+    <a class="proj-card p-dev p-flama encuadre-arriba reveal d1" href="flama-squad.html"
        aria-label="Ver el caso de Flama Squad">
       <img src="assets/flama/card.webp" alt="Flama Squad"
            width="900" height="562" loading="lazy" decoding="async">
@@ -1094,7 +1141,7 @@
       </div>
     </a>
 
-    <!-- 6 · Los Tigres — en posproducción. Tarjeta con la banda apaisada del
+    <!-- 7 · Los Tigres — en posproducción. Tarjeta con la banda apaisada del
          póster v03; la ficha muestra el póster entero. -->
     <a class="proj-card p-dev p-tigres encuadre-arriba reveal" href="los-tigres.html"
        aria-label="Ver la ficha del cortometraje Los Tigres">

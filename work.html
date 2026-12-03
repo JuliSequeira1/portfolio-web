@@ -189,19 +189,46 @@
     }
 
     /* ─── SELECCIÓN ─────────────────────────────────────────────
-       Las cinco obras que abren el catálogo, con un orden que no
-       depende de la altura de nadie: grid explícito, no columnas.
-       Dinopops, Silent Hill y La Noche; debajo CDBI, Flama y Los Tigres.
-       Son tarjetas del catálogo, no copias, y obedecen los mismos
-       filtros: una fila vacía, o la selección entera, se oculta. */
+       Las obras que abren el catálogo, con un orden que no depende de
+       la altura de nadie: grid explícito, no columnas.
+       Arriba Dinopops, Silent Hill y La Noche. Abajo (03/12/2026), como
+       en la portada: CDBI apaisado en dos columnas, Flama Squad y Los
+       Tigres debajo, y el afiche de Pagar el pato vertical a la derecha,
+       alto de las dos filas. Son tarjetas del catálogo, no copias, y
+       obedecen los mismos filtros: una fila vacía, o la selección
+       entera, se oculta. Ese armado vale solo con las cuatro a la vista;
+       con un filtro, las que quedan van en fila y en 16:10. */
     .sel { display: grid; gap: 24px; }
     .sel-fila { display: grid; gap: 24px; }
     .sel-principal { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .sel-curso     { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    /* Los tres en curso van a la par y en 16:10, como la fila de arriba
-       y como en la portada. Flama y Los Tigres tienen las cabezas contra
-       el borde de arriba, así que el recorte sale de abajo. */
+    /* Flama y Los Tigres tienen las cabezas contra el borde de arriba,
+       así que el recorte sale de abajo. */
     .sel .encuadre-arriba > img { object-position: 50% 0%; }
+    /* El afiche en 16:10, cuando un filtro lo deja en fila: el título. */
+    .sel .s-pato > img { object-position: 50% 80%; }
+
+    /* Con las cuatro: el afiche alto a la derecha. */
+    .sel-curso[data-visibles="4"] .s-cdbi  { grid-column: 1 / span 2; grid-row: 1; aspect-ratio: 2 / 1; }
+    .sel-curso[data-visibles="4"] .s-cdbi > img { object-position: 50% 40%; }
+    .sel-curso[data-visibles="4"] .s-flama { grid-column: 1; grid-row: 2; }
+    .sel-curso[data-visibles="4"] .s-tigres { grid-column: 2; grid-row: 2; }
+    .sel-curso[data-visibles="4"] .s-pato  { grid-column: 3; grid-row: 1 / span 2; aspect-ratio: auto; }
+    /* La imagen no aporta alto: lo dan las dos filas de al lado. */
+    .sel-curso[data-visibles="4"] .s-pato > img { position: absolute; inset: 0; object-position: 50% 50%; }
+
+    /* El afiche ya lleva el título: queda la categoría, arriba. */
+    .s-pato .work-item-meta { top: 0; bottom: auto; padding: 14px; background: none; }
+    .s-pato .item-cat {
+      display: inline-block; margin: 0;
+      font-family: 'Satoshi', sans-serif; font-weight: 700;
+      color: var(--cream); background: rgba(10,10,10,.62);
+      padding: 4px 9px;
+    }
+    .s-pato .item-name, .s-pato .item-client {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap;
+    }
 
     /* El atributo hidden solo no alcanza: display:grid le gana. */
     .sel[hidden], .sel-fila[hidden], .work-grid[hidden] { display: none; }
@@ -220,11 +247,21 @@
          La Noche quedan a la par: no sobra medio casillero. */
       .sel-principal[data-visibles="3"] > .work-item:first-child { grid-column: 1 / -1; }
       .sel-curso { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      /* Con los tres en curso a la vista, Los Tigres queda solo: toma el ancho en 2:1. */
+      /* Con las cuatro: el afiche a la izquierda, alto de dos filas, CDBI
+         y Flama a su lado y Los Tigres a lo ancho en 2:1. */
+      .sel-curso[data-visibles="4"] .s-pato  { grid-column: 1; grid-row: 1 / span 2; }
+      .sel-curso[data-visibles="4"] .s-cdbi  { grid-column: 2; grid-row: 1; aspect-ratio: 16 / 10; }
+      .sel-curso[data-visibles="4"] .s-flama { grid-column: 2; grid-row: 2; }
+      .sel-curso[data-visibles="4"] .s-tigres { grid-column: 1 / -1; grid-row: 3; aspect-ratio: 2 / 1; }
+      /* Con tres (Films): Flama y Los Tigres a la par y el afiche a lo ancho. */
       .sel-curso[data-visibles="3"] > .work-item:last-child { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
     }
     @media (max-width: 600px) {
       .sel-principal, .sel-curso { grid-template-columns: minmax(0, 1fr); }
+      .sel-curso[data-visibles] .work-item { grid-column: auto; grid-row: auto; }
+      .sel-curso[data-visibles] .s-pato { aspect-ratio: 4 / 5; }
+      .sel-curso[data-visibles] .s-pato > img { object-position: 50% 30%; }
+      .sel-curso[data-visibles] .s-tigres { aspect-ratio: 16 / 10; }
     }
 
     /* ─── CONTACT STRIP ──────────────────────────────────────── */
@@ -694,7 +731,7 @@
   <h1 class="page-title">Trabajos</h1>
   <div class="page-meta">
     <p>Proyectos seleccionados</p>
-    <strong id="contador">32</strong>
+    <strong id="contador">33</strong>
   </div>
 </header>
 
@@ -743,8 +780,8 @@
           </div>
         </a>
     </div>
-    <div class="sel-fila sel-curso" data-zona="en-curso" data-visibles="3">
-        <a class="work-item reveal" href="cdbi.html" data-cat="animacion ia"
+    <div class="sel-fila sel-curso" data-zona="en-curso" data-visibles="4">
+        <a class="work-item s-cdbi reveal" href="cdbi.html" data-cat="animacion ia"
            aria-label="Ver el caso de Crónicas del Barro Infinito">
           <img src="assets/cdbi/hero-poster.webp"
                alt="Pili con Ranx, el Cóndor, Pepe y Joel corren por una calle de Lanús delante de un colectivo y un patrullero, con una ola de barro detrás"
@@ -757,7 +794,7 @@
           </div>
         </a>
 
-        <a class="work-item encuadre-arriba reveal" href="flama-squad.html" data-cat="films"
+        <a class="work-item s-flama encuadre-arriba reveal" href="flama-squad.html" data-cat="films"
            aria-label="Ver la ficha del proyecto Flama Squad">
           <img src="assets/flama/card.webp" alt="Flama Squad" loading="lazy" decoding="async" width="900" height="562">
           <span class="item-flag">En desarrollo</span>
@@ -769,7 +806,7 @@
         </a>
 
         <!-- Los Tigres: en posproducción, con ficha propia. -->
-        <a class="work-item encuadre-arriba reveal" href="los-tigres.html" data-cat="films"
+        <a class="work-item s-tigres encuadre-arriba reveal" href="los-tigres.html" data-cat="films"
            aria-label="Ver la ficha del cortometraje Los Tigres">
           <img src="assets/los-tigres/card.webp"
                alt="Felipe avanza con la pelota, con Lucía y Franco a los lados y un tigre de luz detrás, en el póster de Los Tigres"
@@ -781,12 +818,28 @@
             <p class="item-client">Dirección y guion</p>
           </div>
         </a>
+
+        <!-- Pagar el pato · 03/12/2026: sube a la selección con el afiche R07.
+             Es también IA Video: el corto está generado con IA. -->
+        <a class="work-item s-pato reveal" href="pagar-el-pato.html" data-cat="films ia"
+           aria-label="Ver la ficha del cortometraje Pagar el pato">
+          <img src="assets/pagar-el-pato/afiche-800.webp"
+               srcset="assets/pagar-el-pato/afiche-800.webp 800w, assets/pagar-el-pato/afiche.webp 1200w"
+               sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw"
+               alt="Afiche de Pagar el pato: Pino salta sobre el escritorio con el revólver mientras la Coneja y el Buchón se cubren"
+               width="800" height="1205" loading="lazy" decoding="async">
+          <div class="work-item-meta">
+            <p class="item-cat">Cortometraje &#183; 2026</p>
+            <p class="item-name">Pagar el pato</p>
+            <p class="item-client">Guion, dirección y montaje</p>
+          </div>
+        </a>
     </div>
   </div>
 
   <!-- Resto del catálogo: primero las apaisadas (music videos y films),
        después las verticales en su propia grilla de cinco. -->
-  <div class="work-grid" id="work-grid" data-zona="galeria" data-visibles="15">
+  <div class="work-grid" id="work-grid" data-zona="galeria" data-visibles="14">
 
     <!-- ── Music Video ── -->
 
@@ -911,20 +964,6 @@
 
     <!-- ── Films ── -->
 
-    <!-- Pagar el pato · 24/11/2026: ficha propia, con el tráiler en la
-         cabecera. Fuera de la selección: los destacados se deciden aparte. -->
-    <a class="work-item reveal" href="pagar-el-pato.html" data-cat="films"
-       aria-label="Ver la ficha del cortometraje Pagar el pato">
-      <img src="assets/pagar-el-pato/card.webp"
-           alt="Prontuario de Pino: el pato detective, esposado, sostiene la placa frente a las líneas de altura"
-           width="960" height="540" loading="lazy" decoding="async">
-      <div class="work-item-meta">
-        <p class="item-cat">Cortometraje &#183; Policial negro</p>
-        <p class="item-name">Pagar el pato</p>
-        <p class="item-client">Guion, dirección y montaje</p>
-      </div>
-    </a>
-
     <!-- Blanco · 01/11/2026: abre su ficha (blanco.html, compartida con
          birdmakingmachine.com) y el video se ve adentro. Dirección de
          Federico Font; Julián firma fotografía, edición y postproducción. -->
@@ -938,9 +977,20 @@
     </a>
   </div>
 
-  <div class="work-grid reels" data-zona="reels" data-visibles="11">
+  <div class="work-grid reels" data-zona="reels" data-visibles="12">
 
     <!-- ── IA Video · piezas verticales ── -->
+
+    <!-- Patoruzú de cartón · 03/12/2026: Short del canal. Miniatura propia,
+         un cuadro del montaje R03. -->
+    <a class="work-item vertical reveal" href="https://youtu.be/CjpZj-WgmCk" data-video="vertical" data-cat="ia" aria-label="Ver Patoruzú de cartón">
+      <img src="assets/patoruzu-carton/thumb.webp" alt="Patoruzú de cartón, con campera y anteojos, parado sobre la mesa de trabajo" width="720" height="1280" loading="lazy" decoding="async">
+      <div class="work-item-meta">
+        <p class="item-cat">IA generativa &#183; Short</p>
+        <p class="item-name">Patoruzú de cartón</p>
+        <p class="item-client">Conurbano Fantástico</p>
+      </div>
+    </a>
 
     <a class="work-item vertical reveal" href="https://youtu.be/lBcllgcqayI" data-video="vertical" data-cat="ia comercial" aria-label="Ver DHL Project Reel">
       <img src="https://img.youtube.com/vi/lBcllgcqayI/maxresdefault.jpg" alt="DHL Project Reel" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/lBcllgcqayI/hqdefault.jpg';">
