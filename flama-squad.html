@@ -116,6 +116,33 @@
       background: #d8d4cc;
     }
     @media (max-width: 700px) { .foto { aspect-ratio: 16/10; } }
+    /* Tráiler: el video ocupa el mismo cuadro que la foto, en 16:9. */
+    .foto-zona { scroll-margin-top: calc(var(--nav-h) + 12px); }
+    .trailer-marco { position: relative; background: var(--ink); }
+    .foto-zona.con-video .foto { aspect-ratio: 16/9; }
+    .trailer-marco video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      display: block; background: #000; object-fit: contain;
+    }
+    .trailer-play {
+      position: absolute; left: 24px; bottom: 24px;
+      display: inline-flex; align-items: center; gap: 12px;
+      font: 500 11px/1 'Inter', sans-serif;
+      letter-spacing: .16em; text-transform: uppercase;
+      color: var(--cream); background: rgba(10,10,10,.72);
+      border: 1px solid rgba(244,242,238,.4); padding: 15px 22px;
+      cursor: pointer;
+      transition: background var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
+    }
+    .trailer-play[hidden] { display: none; }
+    .trailer-play:hover, .trailer-play:focus-visible { background: var(--red); border-color: var(--red); }
+    .trailer-play:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+    .trailer-ico {
+      width: 0; height: 0;
+      border-left: 10px solid currentColor;
+      border-top: 6px solid transparent; border-bottom: 6px solid transparent;
+    }
+    @media (max-width: 700px) { .trailer-play { left: 12px; bottom: 12px; padding: 12px 16px; } }
     .pie {
       font-size: 11px; color: var(--muted);
       margin-top: 12px; letter-spacing: .02em;
@@ -222,13 +249,22 @@
     @media (max-width: 640px) { .li { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
     .li-n { font-family: 'Satoshi', sans-serif; font-weight: 800; font-size: 16px; }
     .li-r { font-size: 14px; font-weight: 300; color: var(--dim); }
+    .li-alias { font-weight: 300; color: var(--muted); }
+
+    /* Casting | Equipo técnico: dos listas a la par, cada una con su título. */
+    .equipo {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 48px;
+    }
+    .equipo .lista { grid-template-columns: minmax(0, 1fr); margin-top: 26px; }
+    .sec .equipo h2 { font-size: clamp(26px, 3.2vw, 42px); }
+    @media (max-width: 900px) { .equipo { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
 
     /* ─── FOTOGRAMAS DE LA PRUEBA DE CONCEPTO ────────────────────
        Seis cuadros del trailer, en 16:9 y a sangre entre sí: es la
        prueba de que la serie es acción real con actores y locaciones.
        Antes iba una sola foto ancha de la costanera, sin personajes. */
-    .stills { padding: 0 52px; scroll-margin-top: calc(var(--nav-h) + 12px); }
-    .btn-trailer { margin: 0 0 16px; }
+    .stills { padding: 0 52px; }
     .stills-k {
       font-size: 10px; font-weight: 500;
       letter-spacing: .22em; text-transform: uppercase;
@@ -252,15 +288,9 @@
       scroll-margin-top: var(--nav-h);
     }
     #pedido .sec-k { color: var(--on-dark-soft); }
-    #pedido h2 {
-      font-family: 'Satoshi', sans-serif; font-weight: 900;
-      font-size: clamp(30px, 4.6vw, 62px);
-      line-height: 1.02; letter-spacing: -.03em;
-      text-transform: uppercase; max-width: 20ch;
-    }
     .pedido-grid {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 34px; margin-top: 46px;
+      gap: 34px; margin-top: 8px;
     }
     @media (max-width: 820px) { .pedido-grid { grid-template-columns: minmax(0, 1fr); } }
     .pedido-item { border-top: 1px solid rgba(244,242,238,.24); padding-top: 18px; }
@@ -538,11 +568,22 @@
   </p>
 </header>
 
-<div class="foto-zona">
-  <!-- Misma imagen que su tarjeta: la foto pasa del listado a la cabecera. -->
-  <img class="foto" src="assets/flama/card.webp" data-vt="imagen" alt="Salvatore, León y Gaspar, los tres protagonistas de Flama Squad" width="900" height="562" fetchpriority="high" decoding="async">
-  <p class="pie">Salvatore, León y Gaspar.</p>
-</div>
+<!-- ── TRÁILER, arriba de todo (04/12/2026) ────────────────────────
+     La foto de la tarjeta hace de póster: pasa del listado a la cabecera
+     y, cuando el tráiler está cargado, el botón la cambia por el video.
+     Para activarlo: poner la ruta del MP4 en data-trailer (y, si hay,
+     el póster propio en data-poster). Sin data-trailer no hay botón ni
+     promesa de video: queda la foto.
+     Tráiler: youtu.be/xUrfv7_eCQg, no listado (Julián, 04/12/2026). -->
+<figure class="foto-zona" id="trailer" data-trailer="youtube:xUrfv7_eCQg">
+  <div class="trailer-marco">
+    <img class="foto" src="assets/flama/card.webp" data-vt="imagen" alt="Salvatore, León y Gaspar, los tres protagonistas de Flama Squad" width="900" height="562" fetchpriority="high" decoding="async">
+    <button class="trailer-play" type="button" hidden aria-label="Reproducir el tráiler de Flama Squad">
+      <span class="trailer-ico" aria-hidden="true"></span>Tráiler
+    </button>
+  </div>
+  <figcaption class="pie">Salvatore, León y Gaspar.</figcaption>
+</figure>
 
 <!-- ── BECAS: la prueba va arriba ─────────────────────────────── -->
 <section id="becas">
@@ -574,36 +615,37 @@
 </section>
 
 <!-- ── QUÉ ES ─────────────────────────────────────────────────── -->
+<!-- Sinopsis aprobada: la «Síntesis» del dossier 2026 (DOSSIER-2026/dossier.html,
+     pág. 04), literal. El título es la bajada de su portada. 04/12/2026. -->
 <section class="sec">
   <p class="sec-k">La serie</p>
-  <h2 class="reveal">El ridículo de soñar en grande cuando ya no sos chico</h2>
+  <h2 class="reveal">El rap les marcó la vida. El desastre también.</h2>
   <div class="prosa">
     <p class="reveal d1">
-      Salvatore, León y Gaspar fueron la Flama Squad: una banda de rap de pibes que nunca llegó a
-      ninguna parte. <strong>Salvatore</strong> trabaja para su Tío Charly y vive en una pensión con
-      su hermana; <strong>León</strong> da talleres de rap en comedores y es el único que nunca dejó
-      de rapear; <strong>Gaspar</strong> miente, manipula y sonríe. Hace más de una década que no
-      se ven.
+      Tras años de fracasos, tres amigos de la infancia se reencuentran para revivir su banda de
+      rap juvenil. Salvatore compite en una batalla de gallos y le va tan mal que el video se
+      vuelve viral: de un día para el otro es un meme nacional.
     </p>
     <p class="reveal d1">
-      Un recital al que ninguno pensaba ir los vuelve a juntar, y esa misma noche deciden revivir la
-      banda. Salvatore se anima a una batalla de gallos en la plaza y termina llorando delante de
-      todos, con cien celulares filmando. El video se vuelve viral. De pronto son famosos, pero no
-      por lo que querían: <strong>son un meme.</strong> Y la fama, aunque llegue por las razones
-      equivocadas, tiene dueño.
+      Esa fama accidental despierta la ambición de León y Gaspar, obsesionados con llegar a los
+      10.000 seguidores que les permitirían firmar con Rap World. No se dan cuenta de que están
+      por caer en la trampa más grande de sus vidas: para cumplir el contrato tienen que conseguir
+      productor y grabar un disco en 48 horas.
     </p>
     <p class="reveal d2">
-      El rap argentino ganó el mundo y la ficción todavía no lo tocó; cuando aparece, aparece contada
-      desde el éxito. Por cada uno que llegó hay mil que se quedaron ensayando en un comedor,
-      convencidos de que el año que viene sí. <strong>Flama Squad es la serie de los mil.</strong>
+      Cuando parece que zafan, la tragedia golpea. Muere el Tío Charly. Su funeral termina siendo
+      parte del rodaje del primer videoclip, y de ahí en más todo lo que hacen para no hundirse
+      los hunde un poco más, hasta un final que ninguno de los tres vio venir.
     </p>
   </div>
+  <a class="btn-dossier reveal d1" href="index.html?asunto=Flama%20Squad%20%C2%B7%20dossier#contacto">
+    Pedime el dossier <span aria-hidden="true">↗</span>
+  </a>
 </section>
 
 <!-- ── FOTOGRAMAS: la prueba de concepto, a la vista ──────────── -->
-<div class="stills" id="trailer">
+<div class="stills">
   <p class="stills-k">Prueba de concepto · fotogramas del trailer</p>
-  <a class="btn-dossier btn-trailer" href="https://www.youtube.com/watch?v=N2EROjo7-a4" data-fx-video="youtube:N2EROjo7-a4" data-fx-title="Flama Squad · Tráiler">Ver el tráiler</a>
   <div class="stills-grid">
     <img src="assets/flama/trailer-01-banio.webp" alt="Salvatore de perfil en un baño de azulejos rosas, con cadena de oro" width="1280" height="675" loading="lazy" decoding="async">
     <img src="assets/flama/trailer-02-esfera.webp" alt="Los tres discuten al pie de una esfera de metal, al sol" width="1280" height="675" loading="lazy" decoding="async">
@@ -614,50 +656,45 @@
   </div>
 </div>
 
-<!-- ── TEMPORADA 1 ────────────────────────────────────────────── -->
-<section class="sec">
-  <p class="sec-k">Temporada 1</p>
-  <h2 class="reveal">Nueve episodios, todos escritos</h2>
-  <div class="prosa">
-    <p class="reveal d1">
-      La primera temporada está escrita de punta a punta entre tres —Julián Sequeira, Lucas Gondolo
-      y Oscar Gómez Povina— y registrada en la Dirección Nacional de Derecho de Autor. Hay biblia de
-      serie, mapa de episodios y arcos cerrados.
-    </p>
-  </div>
-  <a class="btn-dossier reveal d1" href="#pedido">
-    Pedime el dossier <span aria-hidden="true">↓</span>
-  </a>
-</section>
-
-<!-- ── ELENCO Y EQUIPO ────────────────────────────────────────── -->
+<!-- ── CASTING Y EQUIPO TÉCNICO (04/12/2026: antes «Elenco de la
+     prueba de concepto y equipo»; sale la sección «Nueve episodios,
+     todos escritos» y su texto) ───────────────────────────────── -->
 <section class="sec">
   <p class="sec-k">Quiénes</p>
-  <h2 class="reveal">Elenco de la prueba de concepto y equipo</h2>
-  <div class="lista reveal d1">
-    <div class="li"><p class="li-n">Ekiz Tono <span style="font-weight:300;color:var(--muted)">(Facundo Iglesias)</span></p><p class="li-r">Actor y músico</p></div>
-    <div class="li"><p class="li-n">Julián Sequeira</p><p class="li-r">Creador, guionista, director y montajista</p></div>
-    <div class="li"><p class="li-n">Darío Baez</p><p class="li-r">Actor, músico y asistente de dirección</p></div>
-    <div class="li"><p class="li-n">Lucas Gondolo</p><p class="li-r">Guion</p></div>
-    <div class="li"><p class="li-n">Devak</p><p class="li-r">Actor y productor musical</p></div>
-    <div class="li"><p class="li-n">Oscar Gómez Povina</p><p class="li-r">Guion</p></div>
-    <div class="li"><p class="li-n">Leopoldo Davis</p><p class="li-r">Actor</p></div>
-    <div class="li"><p class="li-n">Smoler Bazz</p><p class="li-r">Música original · composición y bases</p></div>
-    <div class="li"><p class="li-n">DJ Fabri</p><p class="li-r">Scratch</p></div>
+  <div class="equipo">
+    <div class="reveal">
+      <h2>Casting</h2>
+      <div class="lista">
+        <div class="li"><p class="li-n">Ekiz Tono <span class="li-alias">(Facundo Iglesias)</span></p><p class="li-r">Actor y músico</p></div>
+        <div class="li"><p class="li-n">Darío Baez</p><p class="li-r">Actor y músico</p></div>
+        <div class="li"><p class="li-n">Devak</p><p class="li-r">Actor y productor musical</p></div>
+        <div class="li"><p class="li-n">Leopoldo Davis</p><p class="li-r">Actor</p></div>
+      </div>
+    </div>
+    <div class="reveal d1">
+      <h2>Equipo técnico</h2>
+      <div class="lista">
+        <div class="li"><p class="li-n">Julián Sequeira</p><p class="li-r">Creador, guionista, director y montajista</p></div>
+        <div class="li"><p class="li-n">Lucas Gondolo</p><p class="li-r">Guion</p></div>
+        <div class="li"><p class="li-n">Oscar Gómez Povina</p><p class="li-r">Guion</p></div>
+        <div class="li"><p class="li-n">Darío Baez</p><p class="li-r">Asistente de dirección</p></div>
+        <div class="li"><p class="li-n">Smoler Bazz</p><p class="li-r">Música original · composición y bases</p></div>
+        <div class="li"><p class="li-n">DJ Fabri</p><p class="li-r">Scratch</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- ── ESTADO Y PEDIDO ────────────────────────────────────────── -->
 <section id="pedido">
   <p class="sec-k">Dónde está el proyecto</p>
-  <h2 class="reveal">Nueve guiones. Falta filmarlos.</h2>
   <div class="pedido-grid">
     <div class="pedido-item reveal">
       <p class="pedido-t">Lo que ya existe</p>
       <p class="pedido-d">
         Los 9 guiones terminados y registrados en DNDA. Biblia de serie. Opening, trailer y escenas
-        sueltas filmados con fondos propios y los de las dos becas, como prueba de concepto: material
-        inédito. Banda sonora original en desarrollo.
+        sueltas filmados con fondos propios y los de las dos becas, como prueba de concepto. Banda
+        sonora original en desarrollo.
       </p>
     </div>
     <div class="pedido-item reveal d1">
@@ -705,6 +742,39 @@
 </footer>
 
 <script>
+  /* Tráiler arriba: sin data-trailer, nada. Con una ruta a MP4, el botón
+     cambia la foto por un <video>; con «youtube:ID», por el reproductor
+     de YouTube sin cookies. */
+  (function () {
+    var f = document.getElementById('trailer');
+    var src = f && (f.getAttribute('data-trailer') || '').trim();
+    if (!src) return;
+    var marco = f.querySelector('.trailer-marco');
+    var b = f.querySelector('.trailer-play');
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      var yt = /^youtube:([\w-]{6,})$/.exec(src), el;
+      if (yt) {
+        el = document.createElement('iframe');
+        el.src = 'https://www.youtube-nocookie.com/embed/' + yt[1] + '?autoplay=1&rel=0&playsinline=1';
+        el.title = 'Flama Squad · Tráiler';
+        el.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        el.allowFullscreen = true;
+        el.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+      } else {
+        el = document.createElement('video');
+        el.controls = true; el.playsInline = true; el.preload = 'auto';
+        var p = f.getAttribute('data-poster'); if (p) el.poster = p;
+        el.src = src;
+      }
+      f.classList.add('con-video');
+      marco.appendChild(el);
+      b.hidden = true;
+      if (el.play) el.play().catch(function () {});
+      el.focus();
+    });
+  })();
+
   (function () {
     document.documentElement.classList.add('js-reveal');
     var els = document.querySelectorAll('.reveal');
